@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviso de privacidade | Kit Dashboard AUTOMA</title>
+<style>
+body{margin:0;background:#F6F5FB;color:#1B1B2F;font:17px/1.65 Inter,system-ui,sans-serif}
+main{max-width:700px;margin:0 auto;padding:40px 24px 72px}
+h1{font-size:32px;line-height:1.2;margin:24px 0 8px}h2{font-size:21px;line-height:1.3;margin:32px 0 8px}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}a{color:#5B3FE0}
+button{min-height:48px;padding:0 22px;border:0;border-radius:12px;background:#6A4CF5;color:#FFF;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #1B1B2F;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<a href="./">← Voltar para a página do kit</a>
+<h1>Aviso de privacidade</h1>
+<p>Atualizado em 27 de dezembro de 2026.</p>
+<p>Este aviso explica quais dados são coletados na página do Kit Dashboard AUTOMA, da Bessa Web Design, e para quê.</p>
+<h2>O que é coletado</h2>
+<p>A página usa o Pixel da Meta, empresa do Facebook e do Instagram. Ele registra:</p>
+<ul>
+<li>a visita à página;</li>
+<li>o toque nos botões de compra;</li>
+<li>se o vídeo foi ouvido e se foi assistido até o fim.</li>
+</ul>
+<p>Junto com esses registros, a Meta recebe dados técnicos, como endereço IP, tipo de navegador e identificadores de cookies. Ela pode associar essas informações à sua conta do Facebook ou do Instagram.</p>
+<h2>Para que serve</h2>
+<p>Para saber se os anúncios funcionam e para mostrá-los a pessoas com mais chance de se interessar pelo kit. A página não tem formulário e não pede seu nome, e-mail ou telefone.</p>
+<h2>Outros serviços</h2>
+<ul>
+<li><strong>Eduzz:</strong> a compra acontece no site dela. Os dados de cadastro e pagamento informados lá seguem a política de privacidade da Eduzz.</li>
+<li><strong>GitHub e Google Fonts:</strong> hospedam a página e as fontes, e recebem dados técnicos do acesso, como o endereço IP.</li>
+</ul>
+<h2>Desativar o Pixel</h2>
+<p>A escolha vale para este navegador. Se você limpar os dados dele, será preciso escolher de novo.</p>
+<p><button type="button" id="b"></button></p>
+<p id="m" role="status"></p>
+<h2>Seus direitos</h2>
+<p>A Lei Geral de Proteção de Dados (LGPD) garante, entre outros, o direito de pedir acesso, correção ou exclusão dos seus dados e de se opor ao uso deles. Para isso, mande uma mensagem no Instagram para <a href="https://www.instagram.com/bessawebdesign/">@bessawebdesign</a>.</p>
+</main>
+<script>
+(function(){
+var b=document.getElementById('b'),m=document.getElementById('m');
+function off(){try{return localStorage.getItem('sem-pixel')==='1'}catch(e){return false}}
+function ver(){b.textContent=off()?'Ativar o Pixel':'Desativar o Pixel';}
+b.addEventListener('click',function(){
+try{if(off())localStorage.removeItem('sem-pixel');else localStorage.setItem('sem-pixel','1');
+m.textContent=off()?'Pronto. O Pixel está desativado neste navegador.':'O Pixel está ativo neste navegador.';}
+catch(e){m.textContent='Seu navegador não permitiu salvar a escolha.';}
+ver();});
+ver();
+})();
+</script>
+</body>
+</html>

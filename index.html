@@ -43,11 +43,13 @@ details summary::-webkit-details-marker{display:none}
 </style>
 <!-- Meta Pixel -->
 <script>
+var semPixel=false;try{semPixel=localStorage.getItem('sem-pixel')==='1'}catch(e){}
+if(!semPixel){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1039466611924117');
 fbq('track','PageView');
+}
 </script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1039466611924117&ev=PageView&noscript=1"></noscript>
 <!-- Fim do Meta Pixel -->
 </head>
 <body>
@@ -175,7 +177,8 @@ fbq('track','PageView');
 </div>
 </section>
 
-<footer style="border-top: 1px solid #E4E2F0; padding: 28px 24px; text-align: center; font-size: 14px; color: #55556B">bessawebdesign · Kit Dashboard AUTOMA</footer>
+<footer style="border-top: 1px solid #E4E2F0; padding: 28px 24px; text-align: center; font-size: 14px; color: #55556B"><p style="margin: 0 auto 10px; max-width: 640px; line-height: 1.6">Esta página usa o Pixel da Meta para medir visitas e resultados de anúncios. <a href="privacidade.html">Saiba mais ou desative no aviso de privacidade</a>.</p>
+<p style="margin: 0">bessawebdesign · Kit Dashboard AUTOMA</p></footer>
 </div>
 <script>
 (function(){
