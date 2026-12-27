@@ -207,7 +207,10 @@ if('mediaSession' in navigator)['seekbackward','seekforward','seekto'].forEach(f
 <script>
 document.addEventListener('click',function(e){
 var a=e.target.closest&&e.target.closest('a[href*="chk.eduzz.com"]');
-if(a&&window.fbq)fbq('track','InitiateCheckout',{content_name:'Kit Dashboard AUTOMA',value:29.90,currency:'BRL'});
+if(!a||!window.fbq||window.jaContou)return;
+try{if(sessionStorage.getItem('checkout-contado'))return;sessionStorage.setItem('checkout-contado','1')}catch(x){}
+window.jaContou=true;
+fbq('track','InitiateCheckout',{content_name:'Kit Dashboard AUTOMA',value:29.90,currency:'BRL'});
 },true);
 (function(){
 var v=document.getElementById('vsl-video'),b=document.getElementById('vsl-toque'),ouviu=false,fim=false;
