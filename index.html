@@ -41,6 +41,14 @@ details summary::-webkit-details-marker{display:none}
 .shot strong{font-size:18px;color:#1B1B2F}
 @media(max-width:800px){.galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 12px;scroll-padding:24px}.shot{flex:0 0 78%;scroll-snap-align:start}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1039466611924117');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1039466611924117&ev=PageView&noscript=1"></noscript>
+<!-- Fim do Meta Pixel -->
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B1B2F; background: #F6F5FB; width: 100%">
@@ -191,6 +199,17 @@ v.addEventListener('play',function(){if(c.dataset.estado==='pausado')estado('toc
 v.addEventListener('ended',function(){estado('fim');});
 c.addEventListener('contextmenu',function(e){e.preventDefault();});
 if('mediaSession' in navigator)['seekbackward','seekforward','seekto'].forEach(function(a){try{navigator.mediaSession.setActionHandler(a,function(){});}catch(x){}});
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('a[href*="chk.eduzz.com"]');
+if(a&&window.fbq)fbq('track','InitiateCheckout',{content_name:'Kit Dashboard AUTOMA',value:29.90,currency:'BRL'});
+},true);
+(function(){
+var v=document.getElementById('vsl-video'),b=document.getElementById('vsl-toque'),ouviu=false,fim=false;
+b.addEventListener('click',function(){if(!ouviu&&window.fbq){ouviu=true;fbq('trackCustom','VideoComSom');}});
+v.addEventListener('ended',function(){if(!fim&&window.fbq){fim=true;fbq('trackCustom','VideoCompleto');}});
 })();
 </script>
 </body>
