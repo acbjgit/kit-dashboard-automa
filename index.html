@@ -33,6 +33,8 @@ details summary::-webkit-details-marker{display:none}
 .vsl[data-estado=fim] .vsl-toque{display:none}
 .vsl-fim button{min-height:48px;padding:0 20px;border:1px solid #8F8FB5;border-radius:12px;background:transparent;color:#FFFFFF;font:600 16px/1.2 Inter,sans-serif;cursor:pointer}
 @media(max-width:800px){.hero{padding:20px 20px 56px}.hero-grid{display:flex;flex-direction:column;gap:20px}.h-video{order:1}.h-cta{order:2;align-items:stretch;text-align:center}.h-titulo{order:3;gap:14px;margin-top:16px}.h-sub{order:4}.vsl{width:min(100%,calc((100vh - 150px)*9/16));width:min(100%,calc((100svh - 130px)*9/16))}}
+.compra-fixa{display:none}
+@media(max-width:768px){.compra-fixa{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#12122B;box-shadow:0 -6px 20px rgba(18,18,43,.25)}.compra-fixa .cta{display:flex;min-height:52px}.compra-fixa{transition:transform .2s,visibility .2s}.compra-fixa.oculta{transform:translateY(110%);visibility:hidden}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
 .galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px}
 .shot{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
 .tela{background:#F4F2F6;border:1px solid #DAD6EA;border-radius:22px;overflow:hidden;aspect-ratio:1080/1400;padding:10px 0;box-sizing:border-box}
@@ -48,6 +50,7 @@ if(!semPixel){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1039466611924117');
 fbq('track','PageView');
+fbq('track','ViewContent',{value:29.90,currency:'BRL',content_name:'Kit Dashboard AUTOMA',content_type:'product'});
 }
 </script>
 <!-- Fim do Meta Pixel -->
@@ -179,6 +182,7 @@ fbq('track','PageView');
 
 <footer style="border-top: 1px solid #E4E2F0; padding: 28px 24px; text-align: center; font-size: 14px; color: #55556B"><p style="margin: 0 auto 10px; max-width: 640px; line-height: 1.6">Esta página usa o Pixel da Meta para medir visitas e resultados de anúncios. <a href="privacidade.html">Saiba mais ou desative no aviso de privacidade</a>.</p>
 <p style="margin: 0">bessawebdesign · Kit Dashboard AUTOMA</p></footer>
+<div class="compra-fixa"><a class="cta" href="https://chk.eduzz.com/89AXPRZ80D">Quero o kit — R$ 29,90</a></div>
 </div>
 <script>
 (function(){
@@ -216,6 +220,26 @@ fbq('track','InitiateCheckout',{content_name:'Kit Dashboard AUTOMA',value:29.90,
 var v=document.getElementById('vsl-video'),b=document.getElementById('vsl-toque'),ouviu=false,fim=false;
 b.addEventListener('click',function(){if(!ouviu&&window.fbq){ouviu=true;fbq('trackCustom','VideoComSom');}});
 v.addEventListener('ended',function(){if(!fim&&window.fbq){fim=true;fbq('trackCustom','VideoCompleto');}});
+})();
+</script>
+<script>
+(function(){
+try{
+var q=new URLSearchParams(location.search),ps=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].filter(function(p){return q.get(p)});
+if(!ps.length)return;
+document.querySelectorAll('a.cta[href*="chk.eduzz.com"]').forEach(function(a){
+var u=new URL(a.href);
+ps.forEach(function(p){u.searchParams.set(p,q.get(p))});
+a.href=u.toString();
+});
+}catch(e){}
+})();
+</script>
+<script>
+(function(){
+var f=document.querySelector('.compra-fixa'),p=document.querySelector('.h-cta .cta');
+if(!f||!p||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){f.classList.toggle('oculta',e[e.length-1].isIntersecting);}).observe(p);
 })();
 </script>
 </body>
