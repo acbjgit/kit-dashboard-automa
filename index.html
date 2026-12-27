@@ -13,6 +13,26 @@ a{color:#5B3FE0}a:hover{color:#4128B8}
 .cta:hover{background:#5636E0;color:#FFFFFF}
 details summary{cursor:pointer;list-style:none}
 details summary::-webkit-details-marker{display:none}
+.hero{background:#12122B;color:#FFFFFF;padding:56px 24px 72px}
+.hero-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:". vid" "tit vid" "sub vid" "cta vid" ". vid";grid-template-rows:1fr auto auto auto 1fr;column-gap:72px;row-gap:24px}
+.h-titulo{grid-area:tit;align-self:end;display:flex;flex-direction:column;gap:24px}
+.h-sub{grid-area:sub}
+.h-cta{grid-area:cta;position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.h-video{grid-area:vid;display:flex;justify-content:center}
+.vsl{position:relative;width:min(380px,calc((100vh - 112px)*9/16));min-width:260px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0B0B1C;box-shadow:0 0 0 1px #34345E,0 24px 60px rgba(0,0,0,.45);-webkit-user-select:none;user-select:none}
+.vsl video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vsl-toque{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;color:#FFFFFF;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vsl-toque:focus-visible{outline:3px solid #B9A9FF;outline-offset:-5px;border-radius:22px}
+.vsl-som,.vsl-play{position:absolute;left:50%;display:none;align-items:center;justify-content:center}
+.vsl-som{bottom:6%;transform:translateX(-50%);gap:10px;padding:14px 22px;border-radius:999px;background:#6A4CF5;font:600 17px/1.2 Inter,sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.vsl-play{top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:#6A4CF5;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.vsl[data-estado=mudo] .vsl-som,.vsl[data-estado=pausado] .vsl-play,.vsl[data-estado=parado] .vsl-play{display:flex}
+.vsl[data-estado=pausado] .vsl-toque{background:rgba(11,11,28,.45)}
+.vsl-fim{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:rgba(11,11,28,.86)}
+.vsl[data-estado=fim] .vsl-fim{display:flex}
+.vsl[data-estado=fim] .vsl-toque{display:none}
+.vsl-fim button{min-height:48px;padding:0 20px;border:1px solid #8F8FB5;border-radius:12px;background:transparent;color:#FFFFFF;font:600 16px/1.2 Inter,sans-serif;cursor:pointer}
+@media(max-width:800px){.hero{padding:20px 20px 56px}.hero-grid{display:flex;flex-direction:column;gap:20px}.h-video{order:1}.h-cta{order:2;align-items:stretch;text-align:center}.h-titulo{order:3;gap:14px;margin-top:16px}.h-sub{order:4}.vsl{width:min(100%,calc((100vh - 150px)*9/16));width:min(100%,calc((100svh - 130px)*9/16))}}
 .galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px}
 .shot{margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
 .tela{background:#F4F2F6;border:1px solid #DAD6EA;border-radius:22px;overflow:hidden;aspect-ratio:1080/1400;padding:10px 0;box-sizing:border-box}
@@ -25,46 +45,23 @@ details summary::-webkit-details-marker{display:none}
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B1B2F; background: #F6F5FB; width: 100%">
 
-<section style="background: #12122B; color: #FFFFFF; padding: 72px 24px 88px">
-<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B9A9FF">Kit Dashboard AUTOMA · para o Muse</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; font-weight: 700">Comentaram na sua postagem. E se a resposta e a mensagem no direct saíssem sozinhas?</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D3D3E6">O Kit Dashboard de Automações do Instagram no Muse te entrega as instruções completas para montar, no seu próprio Muse, um painel estilo ManyChat: palavra-gatilho no comentário, resposta pública automática e DM com seu arquivo, link ou link de pagamento.</p>
-<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
-<a class="cta" href="https://chk.eduzz.com/89AXPRZ80D">Quero montar minha automação — R$ 29,90</a>
-<p style="margin: 0; font-size: 14px; color: #B8B8D0">Pagamento único · Entrega automática após a compra · Sem mensalidade de ferramenta</p>
+<section class="hero">
+<div class="hero-grid">
+<div class="h-titulo"><p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B9A9FF">Kit Dashboard AUTOMA · para o Muse</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08; font-weight: 700">Comentaram na sua postagem. E se a resposta e a mensagem no direct saíssem sozinhas?</h1></div>
+<div class="h-video">
+<div class="vsl" id="vsl" data-estado="mudo">
+<video id="vsl-video" src="video/vsl.mp4" poster="video/capa.jpg" width="720" height="1280" muted autoplay loop playsinline preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
+<button type="button" class="vsl-toque" id="vsl-toque" aria-label="Ouvir o vídeo desde o início">
+<span class="vsl-som" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>Toque para ouvir</span>
+<span class="vsl-play" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"></path></svg></span>
+</button>
+<div class="vsl-fim"><a class="cta" href="https://chk.eduzz.com/89AXPRZ80D">Quero o kit — R$ 29,90</a><button type="button" id="vsl-rever">Assistir de novo</button></div>
 </div>
 </div>
-
-<div style="flex: 1 1 400px; min-width: 0; max-width: 500px; background: #1E1E3F; border: 1px solid #34345E; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 16px" role="img" aria-label="Ilustração do painel de automações com palavras-gatilho ligadas e desligadas">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">Minhas automações</span>
-<span style="font-size: 13px; color: #B8B8D0">@seuperfil</span>
-</div>
-<div style="background: #12122B; border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 16px">AUTOMACAO</span><span style="font-size: 13px; color: #B8B8D0">Reel de lançamento → DM com link</span></div>
-<span style="width: 46px; height: 26px; border-radius: 13px; background: #6A4CF5; display: flex; align-items: center; justify-content: flex-end; padding: 3px; box-sizing: border-box; flex: none"><span style="width: 20px; height: 20px; border-radius: 10px; background: #FFFFFF"></span></span>
-</div>
-<div style="background: #12122B; border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 16px">EBOOK</span><span style="font-size: 13px; color: #B8B8D0">Carrossel → DM com arquivo</span></div>
-<span style="width: 46px; height: 26px; border-radius: 13px; background: #6A4CF5; display: flex; align-items: center; justify-content: flex-end; padding: 3px; box-sizing: border-box; flex: none"><span style="width: 20px; height: 20px; border-radius: 10px; background: #FFFFFF"></span></span>
-</div>
-<div style="background: #12122B; border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 16px">QUERO</span><span style="font-size: 13px; color: #B8B8D0">Post de oferta → DM com link de pagamento</span></div>
-<span style="width: 46px; height: 26px; border-radius: 13px; background: #45456E; display: flex; align-items: center; justify-content: flex-start; padding: 3px; box-sizing: border-box; flex: none"><span style="width: 20px; height: 20px; border-radius: 10px; background: #B8B8D0"></span></span>
-</div>
-<div style="display: flex; gap: 10px; align-items: flex-end; height: 72px; padding: 8px 4px 0" aria-hidden="true">
-<span style="flex: 1; height: 40%; background: #34345E; border-radius: 6px"></span>
-<span style="flex: 1; height: 65%; background: #34345E; border-radius: 6px"></span>
-<span style="flex: 1; height: 50%; background: #34345E; border-radius: 6px"></span>
-<span style="flex: 1; height: 85%; background: #8F76FF; border-radius: 6px"></span>
-<span style="flex: 1; height: 60%; background: #34345E; border-radius: 6px"></span>
-<span style="flex: 1; height: 100%; background: #8F76FF; border-radius: 6px"></span>
-<span style="flex: 1; height: 75%; background: #34345E; border-radius: 6px"></span>
-</div>
-<span style="font-size: 13px; color: #B8B8D0">Insights das postagens no mesmo painel</span>
-</div>
+<div class="h-sub"><p style="margin: 0; font-size: 19px; line-height: 1.6; color: #D3D3E6">O Kit Dashboard de Automações do Instagram no Muse te entrega as instruções completas para montar, no seu próprio Muse, um painel estilo ManyChat: palavra-gatilho no comentário, resposta pública automática e DM com seu arquivo, link ou link de pagamento.</p></div>
+<div class="h-cta"><a class="cta" href="https://chk.eduzz.com/89AXPRZ80D">Quero montar minha automação — R$ 29,90</a>
+<p style="margin: 0; font-size: 14px; color: #B8B8D0">Pagamento único · Entrega automática após a compra · Sem mensalidade de ferramenta</p></div>
 </div>
 </section>
 
@@ -172,5 +169,29 @@ details summary::-webkit-details-marker{display:none}
 
 <footer style="border-top: 1px solid #E4E2F0; padding: 28px 24px; text-align: center; font-size: 14px; color: #55556B">bessawebdesign · Kit Dashboard AUTOMA</footer>
 </div>
+<script>
+(function(){
+var c=document.getElementById('vsl'),v=document.getElementById('vsl-video'),b=document.getElementById('vsl-toque'),r=document.getElementById('vsl-rever');
+var rotulo={mudo:'Ouvir o vídeo desde o início',parado:'Reproduzir o vídeo',tocando:'Pausar o vídeo',pausado:'Continuar o vídeo'};
+function estado(e){c.dataset.estado=e;if(rotulo[e])b.setAttribute('aria-label',rotulo[e]);}
+function tocar(){var p=v.play();if(p&&p.catch)p.catch(function(){if(v.paused)estado(v.currentTime>0?'pausado':'parado');});}
+function comSom(){v.loop=false;v.muted=false;v.volume=1;v.currentTime=0;estado('tocando');tocar();}
+v.muted=true;
+var inicio=v.play();
+if(inicio&&inicio.catch)inicio.catch(function(){if(c.dataset.estado==='mudo'&&v.paused)estado('parado');});
+b.addEventListener('click',function(){
+var e=c.dataset.estado;
+if(e==='mudo'||e==='parado')comSom();
+else if(e==='tocando')v.pause();
+else{estado('tocando');tocar();}
+});
+r.addEventListener('click',function(){comSom();b.focus({preventScroll:true});});
+v.addEventListener('pause',function(){if(c.dataset.estado==='tocando'&&!v.ended)estado('pausado');});
+v.addEventListener('play',function(){if(c.dataset.estado==='pausado')estado('tocando');});
+v.addEventListener('ended',function(){estado('fim');});
+c.addEventListener('contextmenu',function(e){e.preventDefault();});
+if('mediaSession' in navigator)['seekbackward','seekforward','seekto'].forEach(function(a){try{navigator.mediaSession.setActionHandler(a,function(){});}catch(x){}});
+})();
+</script>
 </body>
 </html>
